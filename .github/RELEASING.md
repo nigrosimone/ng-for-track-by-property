@@ -72,3 +72,24 @@ npm run release:notes -- --version 23.0.1
 `publish.bat` still performs the same steps from a local machine (npm login, patch bump, build,
 publish) for the cases where the workflow cannot be used. It does not generate any changelog or
 GitHub release.
+
+## Minimum supported Angular
+
+The workspace builds with the latest Angular, but the package declares an older minimum in the
+`@angular/core` and `@angular/common` peer dependencies of
+`projects/ng-for-track-by-property/package.json`. `npm run check:min-angular` (after
+`npm run build ng-for-track-by-property`) packs `dist/ng-for-track-by-property` and installs it,
+with exactly that minimum, in a temporary folder. Then it checks:
+
+- **runtime**: the Angular linker of that version links the bundle, esbuild bundles it against its
+  `@angular/core` and `@angular/common`, and Node loads it;
+- **types**: `ngc` of that version, under `strictTemplates` and without `skipLibCheck`, compiles
+  [`min-angular/app.ts`](scripts/min-angular/app.ts) cleanly, and reports on
+  [`min-angular/type-errors.ts`](scripts/min-angular/type-errors.ts) exactly the errors marked
+  there, which proves that the template type checking still sees the item type of `ngFor` in the
+  directives.
+
+It runs in CI and in the release workflow, before publishing, so a directive that uses a newer API
+(a signal `input()`, a type that only newer Angular exports, and so on) stops the release instead
+of breaking consumers on older Angular. A new directive goes into both fixtures. To drop an old
+Angular, raise those peer dependencies in a new major.
