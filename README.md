@@ -1,4 +1,10 @@
-# NgForTrackByProperty [![Build Status](https://github.com/nigrosimone/ng-for-track-by-property/actions/workflows/node.js.yml/badge.svg?branch=main)](https://github.com/nigrosimone/ng-for-track-by-property/actions/workflows/node.js.yml) [![NPM version](https://img.shields.io/npm/v/ng-for-track-by-property.svg)](https://www.npmjs.com/package/ng-for-track-by-property)
+# NgForTrackByProperty
+
+[![npm version](https://img.shields.io/npm/v/ng-for-track-by-property)](https://www.npmjs.com/package/ng-for-track-by-property)
+[![npm downloads](https://img.shields.io/npm/dm/ng-for-track-by-property)](https://www.npmjs.com/package/ng-for-track-by-property)
+[![Tests](https://github.com/nigrosimone/ng-for-track-by-property/actions/workflows/node.js.yml/badge.svg?branch=main)](https://github.com/nigrosimone/ng-for-track-by-property/actions/workflows/node.js.yml)
+[![Angular](https://img.shields.io/npm/dependency-version/ng-for-track-by-property/peer/@angular/core?label=Angular)](https://angular.dev)
+[![License](https://img.shields.io/npm/l/ng-for-track-by-property)](./LICENSE)
 
 Angular global trackBy property directive with strict type checking.
 
